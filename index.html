@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Flutterwave Test Payment</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Flutterwave Checkout -->
+  <script src="https://checkout.flutterwave.com/v3.js"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f6f8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .box {
+      background: #fff;
+      padding: 25px;
+      border-radius: 10px;
+      width: 320px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    }
+    input, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #f5a623;
+      border: none;
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<div class="box">
+  <h3>Flutterwave Test Payment</h3>
+
+  <input type="text" id="name" placeholder="Full Name" required>
+  <input type="email" id="email" placeholder="Email" required>
+  <input type="tel" id="phone" placeholder="Phone (255...)" required>
+  <input type="number" id="amount" placeholder="Amount (TZS)" required>
+
+  <button onclick="makePayment()">Pay Now</button>
+</div>
+
+<script>
+function makePayment() {
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const amount = document.getElementById("amount").value;
+
+  if (!name || !email || !phone || !amount) {
+    alert("Please fill all fields");
+    return;
+  }
+
+  FlutterwaveCheckout({
+    public_key: "FLWPUBK_TEST-69d30055fe7c151b762934a470e31a9f-X",
+    tx_ref: "TX-" + Date.now(),
+    amount: amount,
+    currency: "TZS",
+    payment_options: "mobilemoneytanzania,card",
+    customer: {
+      email: email,
+      phone_number: phone,
+      name: name,
+    },
+    customizations: {
+      title: "Test Payment",
+      description: "Flutterwave Test Mode Payment",
+      logo: "https://flutterwave.com/images/logo-colored.svg",
+    },
+    callback: function (data) {
+      console.log(data);
+      alert("Payment completed!\nTransaction ID: " + data.transaction_id);
+    },
+    onclose: function() {
+      console.log("Payment closed");
+    }
+  });
+}
+</script>
+
+</body>
+</html>
